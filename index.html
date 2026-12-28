@@ -32,8 +32,8 @@
 }
 </script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest?v=69ba3c18">
+<link rel="stylesheet" href="styles.css?v=69ba3c18">
 </head>
 <body>
 <header class="topbar">
@@ -110,6 +110,11 @@
   <span>بياناتك على جهازك · <a href="privacy.html">الخصوصية</a> · <a href="licenses.html">الترخيص</a></span>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=69ba3c18"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=69ba3c18').catch(function () {}); });
+  }
+</script>
 </body>
 </html>

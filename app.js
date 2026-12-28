@@ -131,10 +131,6 @@
              tab: $('tabTile').classList.contains('on') ? 'tile' : 'paint' };
   };
 
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
-  }
-
   restore();
   paint(); tile();
 })();
