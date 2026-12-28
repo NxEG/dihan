@@ -1,0 +1,13 @@
+{
+  "name": "دهان وبلاط — حاسبة الكمية",
+  "short_name": "دهان وبلاط",
+  "description": "احسب كمية الدهان باللتر والعلب، وعدد البلاطات والكراتين، مع الفتحات والهالك — بدون حساب وبدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F5F9",
+  "theme_color": "#2A3D6B",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

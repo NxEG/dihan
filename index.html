@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دهان وبلاط — حاسبة كمية الدهان والبلاط قبل ما تشترى</title>
+<meta name="description" content="احسب كمية الدهان باللتر وعدد العلب، وعدد بلاطات السيراميك والكراتين، مع الفتحات والهالك — على جهازك بدون حساب وبدون إنترنت.">
+<meta name="theme-color" content="#2A3D6B">
+<link rel="canonical" href="https://nxeg.github.io/dihan/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:title" content="دهان وبلاط — حاسبة الدهان والبلاط">
+<meta property="og:description" content="كم لتر دهان وكم علبة وكم بلاطة وكم كرتونة — بالفتحات والهالك، على جهازك بدون إنترنت.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nxeg.github.io/dihan/">
+<meta property="og:site_name" content="NxEG">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="دهان وبلاط — حاسبة الدهان والبلاط">
+<meta name="twitter:description" content="احسب الدهان باللتر والعلب، والبلاط بالعدد والكراتين، مع الفتحات والهالك.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "دهان وبلاط",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ar",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" },
+  "description": "حاسبة كمية الدهان (لتر وعلب) وكمية البلاط (عدد وكراتين) مع خصم الفتحات وإضافة الهالك، تعمل داخل المتصفح بدون إنترنت.",
+  "featureList": "حساب الدهان، حساب البلاط، خصم الأبواب والشبابيك، نسبة هالك، تقدير التكلفة، يعمل أوفلاين",
+  "softwareRequirements": "متصفح حديث",
+  "author": { "@type": "Organization", "name": "NxEG" }
+}
+</script>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="12" height="6" rx="1"/><path d="M15 12h5M18 12v4" fill="none" stroke-width="1.6"/></svg>
+    <div>
+      <h1>دهان وبلاط</h1>
+      <p class="sub">احسب الكمية قبل ما تشترى · بدون حساب وبدون إنترنت</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button id="tabPaint" class="tab on" role="tab" aria-selected="true" type="button">دهان</button>
+    <button id="tabTile" class="tab" role="tab" aria-selected="false" type="button">بلاط</button>
+  </div>
+
+  <section id="paintCard" class="card">
+    <h2>الغرفة</h2>
+    <div class="row">
+      <label class="field">الطول (م)<input id="pL" type="number" inputmode="decimal" step="0.01" min="0" value="4"></label>
+      <label class="field">العرض (م)<input id="pW" type="number" inputmode="decimal" step="0.01" min="0" value="3.5"></label>
+      <label class="field">الارتفاع (م)<input id="pH" type="number" inputmode="decimal" step="0.01" min="0" value="2.8"></label>
+    </div>
+    <h2>الفتحات</h2>
+    <div class="row">
+      <label class="field">أبواب (عدد)<input id="pDoors" type="number" inputmode="numeric" min="0" step="1" value="1"></label>
+      <label class="field">مقاس الباب (م²)<input id="pDoorArea" type="number" inputmode="decimal" step="0.1" min="0" value="1.8"></label>
+      <label class="field">شبابيك (عدد)<input id="pWins" type="number" inputmode="numeric" min="0" step="1" value="1"></label>
+      <label class="field">مقاس الشباك (م²)<input id="pWinArea" type="number" inputmode="decimal" step="0.1" min="0" value="1.5"></label>
+    </div>
+    <h2>الدهان</h2>
+    <div class="row">
+      <label class="field">تغطية اللتر (م²/لتر)<input id="pCover" type="number" inputmode="decimal" step="0.5" min="1" value="10"></label>
+      <label class="field">عدد الأوجه<input id="pCoats" type="number" inputmode="numeric" step="1" min="1" max="5" value="2"></label>
+      <label class="field">حجم العلبة (لتر)<input id="pCan" type="number" inputmode="decimal" step="0.5" min="0.5" value="9"></label>
+      <label class="field">سعر العلبة (جنيه)<input id="pPrice" type="number" inputmode="decimal" step="1" min="0" value="0"></label>
+    </div>
+    <label class="check"><input id="pCeil" type="checkbox"><span class="box" aria-hidden="true"></span><span class="lbl">احسب السقف مع الدهان (بيزوّد مساحة السقف على اللترات)</span></label>
+    <div id="pOut" class="out" aria-live="polite"></div>
+  </section>
+
+  <section id="tileCard" class="card" hidden>
+    <h2>المساحة</h2>
+    <div class="row">
+      <label class="field">الطول (م)<input id="tL" type="number" inputmode="decimal" step="0.01" min="0" value="4"></label>
+      <label class="field">العرض (م)<input id="tW" type="number" inputmode="decimal" step="0.01" min="0" value="3.5"></label>
+      <label class="field">أو مساحة جاهزة (م²)<input id="tArea" type="number" inputmode="decimal" step="0.01" min="0" value="0"></label>
+    </div>
+    <h2>البلاط</h2>
+    <div class="row">
+      <label class="field">عرض البلاطة (سم)<input id="tTileW" type="number" inputmode="decimal" step="1" min="1" value="60"></label>
+      <label class="field">طول البلاطة (سم)<input id="tTileH" type="number" inputmode="decimal" step="1" min="1" value="60"></label>
+      <label class="field">بلاطات فى الكرتونة<input id="tPerBox" type="number" inputmode="numeric" step="1" min="1" value="4"></label>
+      <label class="field">هالك %<input id="tWaste" type="number" inputmode="decimal" step="1" min="0" max="30" value="7"></label>
+      <label class="field">سعر الكرتونة (جنيه)<input id="tPrice" type="number" inputmode="decimal" step="1" min="0" value="0"></label>
+    </div>
+    <div id="tOut" class="out" aria-live="polite"></div>
+  </section>
+
+  <details class="help">
+    <summary>إزاى الحساب بيتم؟</summary>
+    <p><strong>الدهان:</strong> مساحة الجدران = محيط الغرفة × الارتفاع، وناقص مساحة الأبواب والشبابيك. اللترات = المساحة × عدد الأوجه ÷ تغطية اللتر. العلب = اللترات ÷ حجم العلبة (بالتقريب لأعلى).</p>
+    <p><strong>السقف مش داخل اللترات</strong> — لو هتدهن السقف كمان، علّم على «احسب السقف مع الدهان» وبعدها مساحة السقف بتتضاف للجدران قبل حساب اللترات.</p>
+    <p><strong>البلاط:</strong> المساحة × (١ + نسبة الهالك) ÷ مساحة البلاطة = عدد البلاطات، والكراتين = العدد ÷ بلاطات الكرتونة (بالتقريب لأعلى).</p>
+    <p>الأرقام الافتراضية (تغطية ١٠ م²/لتر · هالك ٧٪) تقديرات شائعة — <strong>غيّرها حسب علبة الدهان والمقص اللي عندك</strong>، والحاسبة بتحسب باللى تكتبه.</p>
+  </details>
+
+  <p class="disclaimer">الحاسبة بتقدّر الكمية — مش بديل عن مقاس المعلّم أو مواصفات علبة الدهان. زوّد احتياطك لو الشغل فيه زوايا كتير أو أسطح غير مستوية.</p>
+</main>
+
+<footer class="site-foot">
+  <span>بياناتك على جهازك · <a href="privacy.html">الخصوصية</a> · <a href="licenses.html">الترخيص</a></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
