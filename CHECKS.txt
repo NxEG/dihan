@@ -7,7 +7,7 @@ V=69ba3c18  (من 6 أصل)
 OK: syntax
 
 ## check_head.py
-canonical=1 robots=1 og=5 twitter=3 ld+json=1
+canonical=1 robots=1 og=9 twitter=4 ld+json=1
 PASS: الهيد كامل
 
 ## check_sitemap.py

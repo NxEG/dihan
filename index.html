@@ -12,9 +12,14 @@
 <meta property="og:description" content="كم لتر دهان وكم علبة وكم بلاطة وكم كرتونة — بالفتحات والهالك، على جهازك بدون إنترنت.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nxeg.github.io/dihan/">
+<meta property="og:image" content="https://nxeg.github.io/dihan/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="دهان وبلاط — حاسبة كمية الدهان والبلاط">
 <meta property="og:site_name" content="NxEG">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دهان وبلاط — حاسبة الدهان والبلاط">
+<meta name="twitter:image" content="https://nxeg.github.io/dihan/assets/img/og.png">
 <meta name="twitter:description" content="احسب الدهان باللتر والعلب، والبلاط بالعدد والكراتين، مع الفتحات والهالك.">
 <script type="application/ld+json">
 {
@@ -113,6 +118,13 @@
 <script src="app.js?v=69ba3c18"></script>
 <script>
   if ('serviceWorker' in navigator) {
+    var hadCtl = !!navigator.serviceWorker.controller;
+    try { if (sessionStorage.getItem('sw-updated') === '1') sessionStorage.removeItem('sw-updated'); } catch (e) {}
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadCtl) { hadCtl = true; return; }
+      try { if (sessionStorage.getItem('sw-updated') === '1') return; sessionStorage.setItem('sw-updated', '1'); } catch (e) {}
+      location.reload();
+    });
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=69ba3c18').catch(function () {}); });
   }
 </script>

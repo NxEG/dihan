@@ -1,5 +1,5 @@
 /* دهان وبلاط — service worker: أوفلاين بعد أول فتح + تنقّل network-first */
-var CACHE = 'dihan-v4';
+var CACHE = 'dihan-v5';
 /* الأصول + index.html كنسخة أوفلاين بس — التنقّل نفسه network-first، فالنسخة دى بتتحدّث مع كل فتح ناجح. */
 var FILES = ['index.html', 'styles.css', 'app.js',
   'fonts/cairo-400.woff2', 'fonts/cairo-600.woff2', 'fonts/cairo-700.woff2',
